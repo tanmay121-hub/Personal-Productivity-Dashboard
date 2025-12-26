@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mega Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">MD</div>
+          <div>
+            <div class="brand-title">Mega Dashboard</div>
+            <div class="brand-sub">HTML • CSS • JS</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item is-active" data-view="tasks">Tasks</button>
+          <button class="nav-item" data-view="notes">Notes</button>
+          <button class="nav-item" data-view="timer">Pomodoro</button>
+          <button class="nav-item" data-view="habits">Habits</button>
+          <button class="nav-item" data-view="settings">Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="ghost" id="themeToggle">Toggle theme</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h1 id="viewTitle">Tasks</h1>
+            <div class="muted" id="viewHint">
+              Plan your day. Drag cards between columns.
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <input id="globalSearch" class="input" placeholder="Search…" />
+            <button class="btn" id="exportBtn">Export</button>
+            <label class="btn">
+              Import
+              <input
+                id="importInput"
+                type="file"
+                accept="application/json"
+                hidden
+              />
+            </label>
+          </div>
+        </header>
+
+        <section class="content">
+          <!-- TASKS VIEW -->
+          <div class="view is-active" id="view-tasks" data-view="tasks">
+            <div class="row">
+              <input
+                id="taskTitle"
+                class="input"
+                placeholder="New task title…"
+              />
+              <select id="taskPriority" class="input">
+                <option value="low">Low</option>
+                <option value="med" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <button class="btn primary" id="addTaskBtn">Add</button>
+            </div>
+
+            <div class="board" id="board">
+              <div class="column" data-status="todo">
+                <div class="column-header">
+                  <div class="column-title">To do</div>
+                  <div class="pill" id="count-todo">0</div>
+                </div>
+                <div class="column-body droptarget" id="col-todo"></div>
+              </div>
+
+              <div class="column" data-status="doing">
+                <div class="column-header">
+                  <div class="column-title">Doing</div>
+                  <div class="pill" id="count-doing">0</div>
+                </div>
+                <div class="column-body droptarget" id="col-doing"></div>
+              </div>
+
+              <div class="column" data-status="done">
+                <div class="column-header">
+                  <div class="column-title">Done</div>
+                  <div class="pill" id="count-done">0</div>
+                </div>
+                <div class="column-body droptarget" id="col-done"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOTES VIEW -->
+          <div class="view" id="view-notes" data-view="notes">
+            <div class="split">
+              <div>
+                <div class="row">
+                  <input
+                    id="noteTitle"
+                    class="input"
+                    placeholder="Note title…"
+                  />
+                  <button class="btn primary" id="saveNoteBtn">Save</button>
+                </div>
+                <textarea
+                  id="noteBody"
+                  class="textarea"
+                  placeholder="Write notes… Use **bold**, *italic*, and `code`."
+                ></textarea>
+              </div>
+              <div class="preview">
+                <div class="preview-header">Preview</div>
+                <div class="preview-body" id="notePreview"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIMER VIEW -->
+          <div class="view" id="view-timer" data-view="timer">
+            <div class="timer">
+              <div class="timer-ring" id="timerRing">
+                <div class="timer-time" id="timerText">25:00</div>
+                <div class="muted" id="timerMode">Focus</div>
+              </div>
+
+              <div class="row center">
+                <button class="btn primary" id="timerStart">Start</button>
+                <button class="btn" id="timerPause">Pause</button>
+                <button class="btn danger" id="timerReset">Reset</button>
+              </div>
+
+              <div class="row center">
+                <button class="btn" data-preset="focus">Focus 25</button>
+                <button class="btn" data-preset="short">Short 5</button>
+                <button class="btn" data-preset="long">Long 15</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HABITS VIEW -->
+          <div class="view" id="view-habits" data-view="habits">
+            <div class="row">
+              <input id="habitName" class="input" placeholder="New habit…" />
+              <button class="btn primary" id="addHabitBtn">Add</button>
+            </div>
+            <div class="habits" id="habitsList"></div>
+          </div>
+
+          <!-- SETTINGS VIEW -->
+          <div class="view" id="view-settings" data-view="settings">
+            <div class="card">
+              <h2>Settings</h2>
+              <div class="setting">
+                <div>
+                  <div class="setting-title">Data</div>
+                  <div class="muted">
+                    Stored in your browser using localStorage.
+                  </div>
+                </div>
+                <button class="btn danger" id="wipeBtn">Wipe all data</button>
+              </div>
+              <div class="setting">
+                <div>
+                  <div class="setting-title">Tips</div>
+                  <div class="muted">
+                    Drag tasks, search globally, and export a backup.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
